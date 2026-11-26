@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 :root {
   --text-primary: #0F172A;
   --text-secondary: #334155;
@@ -11,20 +13,37 @@
   --accent-light: #EFF6FF;
 }
 
+.dark {
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --background: #0B0F17;
+  --surface: #111827;
+  --card-border: #1E293B;
+  --accent: #3B82F6;
+  --accent-light: #1E293B;
+}
+
 body {
   background-color: var(--background);
   color: var(--text-primary);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
 
-/* Subtle dot grid texture on clean white background */
+/* Subtle dot grid texture on clean white background / dark background */
 .clean-grid-bg {
   background-color: #FFFFFF;
   background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.dark .clean-grid-bg {
+  background-color: #0B0F17;
+  background-image: radial-gradient(#1E293B 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
@@ -35,13 +54,30 @@ body {
   transition: all 0.2s ease-in-out;
 }
 
+.dark .high-contrast-card {
+  background: #111827;
+  border-color: #1E293B;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
 .high-contrast-card:hover {
   border-color: #1D4ED8;
   box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
 }
 
+.dark .high-contrast-card:hover {
+  border-color: #3B82F6;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
 .glass-nav-clean {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-nav-clean {
+  background: rgba(11, 15, 23, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -61,8 +97,7 @@ body {
   animation: marquee 35s linear infinite;
 }
 
-
-/* Custom sleek modern scrollbar (No ugly native OS arrows) */
+/* Custom sleek modern scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -77,24 +112,33 @@ body {
   border-radius: 9999px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.45);
+}
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.6);
 }
 
-/* Eliminate native scrollbar buttons/arrows completely */
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
 ::-webkit-scrollbar-button {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
 }
 
-/* Utilities to completely hide scrollbar while preserving smooth scrolling */
+.dark * {
+  scrollbar-color: rgba(71, 85, 105, 0.45) transparent;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
@@ -106,7 +150,6 @@ body {
   scrollbar-width: none !important;
 }
 
-/* Dark theme specific sleek scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;

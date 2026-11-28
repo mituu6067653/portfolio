@@ -158,3 +158,9 @@ export const TECH_STACK = {
   database: ["PostgreSQL", "Prisma ORM"],
   workflow: ["Git", "GitHub", "Vercel", "ESLint", "npm"]
 };
+
+export const CONTACT_INFO = {
+  email: "meetbhandaridev@gmail.com",
+  phone: "+919265729722", // Replace with Meet's real number
+  whatsappNumber: "919265729722", // Replace with Meet's real WhatsApp number (with country code, no + or spaces)
+};

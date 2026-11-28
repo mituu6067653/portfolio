@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { CONTACT_INFO } from "@/data/portfolio";
 
 interface FAQItem {
   id: string;
@@ -286,7 +287,7 @@ export default function FAQChatbot() {
                         <span>↓</span>
                       </a>
                       <a
-                        href="https://wa.me/919999999999?text=Hi%20Meet,%20I%20have%20a%20question%20about%20a%20project."
+                        href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hi%20Meet,%20I%20have%20a%20question%20about%20a%20project.`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-colors"

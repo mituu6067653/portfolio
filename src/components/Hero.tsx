@@ -39,7 +39,7 @@ export default function Hero() {
                 Introductory Client Collaboration:
               </strong>{" "}
               <span>
-                Onboarding my first 5–7 clients with 100% dedicated 1-on-1 development, fast turnaround, and zero agency markup.
+                Onboarding my first 7 clients with 100% dedicated 1-on-1 development, fast turnaround, and zero agency markup.
               </span>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function Hero() {
               </div>
               <div className="pl-4">
                 <span className="text-slate-400">status:</span>{" "}
-                <span className="text-cyan-300 font-semibold">&quot;Onboarding first 5–7 clients&quot;</span>,
+                <span className="text-cyan-300 font-semibold">&quot;Onboarding first 7 clients&quot;</span>,
               </div>
               <div className="pl-4">
                 <span className="text-slate-400">introductoryRate:</span>{" "}

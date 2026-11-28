@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_INFO } from "@/data/portfolio";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -78,43 +79,34 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* Quick Connect Direct Channels (WhatsApp & Call) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        {/* Quick Connect Direct Channel (WhatsApp) */}
+        <div className="mb-8">
           <a
-            href="https://wa.me/919999999999?text=Hi%20Meet!%20I%20have%20a%20project%20requirement%20and%20would%20like%20to%20discuss."
+            href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=Hi%20Meet!%20I%20have%20a%20project%20requirement%20and%20would%20like%20to%20discuss.`}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-4 rounded-xl border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 transition-all flex items-center gap-3.5 group shadow-xs"
+            className="p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/30 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group shadow-xs hover:shadow-md cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
-              💬
-            </div>
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-                Instant Chat
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-sm">
+                💬
               </div>
-              <div className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
-                Message on WhatsApp →
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                  Direct &amp; Fast Response
+                </div>
+                <div className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+                  Chat Directly on WhatsApp
+                </div>
+                <p className="text-xs sm:text-sm text-[#334155] dark:text-slate-300 font-medium">
+                  Got a quick question, project idea, or need an urgent fix? Message anytime.
+                </p>
               </div>
             </div>
-          </a>
 
-          <a
-            href="https://cal.com/meetbhandari"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-xl border border-blue-300 dark:border-blue-800/80 bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 transition-all flex items-center gap-3.5 group shadow-xs"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
-              📅
-            </div>
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-800 dark:text-blue-400">
-                15-Min Intro Call
-              </div>
-              <div className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-blue-300 transition-colors">
-                Book a Quick Video Call →
-              </div>
+            <div className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 group-hover:bg-emerald-700 rounded-lg transition-colors shrink-0 shadow-xs">
+              <span>Start WhatsApp Chat</span>
+              <span aria-hidden="true">→</span>
             </div>
           </a>
         </div>

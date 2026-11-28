@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_INFO } from "@/data/portfolio";
 
 interface OptionItem {
   id: string;
@@ -322,7 +323,7 @@ export default function ProjectEstimator() {
                 </button>
 
                 <a
-                  href={`https://wa.me/919999999999?text=${whatsappMessage}`}
+                  href={`https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-800 rounded-lg transition-all text-center"

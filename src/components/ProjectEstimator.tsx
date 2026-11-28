@@ -15,32 +15,32 @@ const PROJECT_TYPES: OptionItem[] = [
   {
     id: "business-website",
     name: "Business Website",
-    baseInr: 12000,
-    baseUsd: 180,
-    timeline: "1 – 2 Weeks",
-    description: "Responsive, high-converting business presence with Next.js, SEO tags & contact forms.",
+    baseInr: 5000,
+    baseUsd: 75,
+    timeline: "5 – 10 Days",
+    description: "Responsive, clean business website with Next.js, SEO tags & working contact form.",
   },
   {
     id: "custom-web-app",
     name: "Custom Web App / CRM",
-    baseInr: 30000,
-    baseUsd: 420,
-    timeline: "3 – 5 Weeks",
+    baseInr: 14000,
+    baseUsd: 190,
+    timeline: "2 – 4 Weeks",
     description: "Full-stack dashboard, custom database, role-based login and workflows tailored to your business.",
   },
   {
     id: "website-redesign",
     name: "Website Redesign & Speed",
-    baseInr: 15000,
-    baseUsd: 220,
-    timeline: "1 – 2 Weeks",
+    baseInr: 4500,
+    baseUsd: 65,
+    timeline: "5 – 7 Days",
     description: "Modernizing an existing sluggish or dated website with clean UI, mobile-first design and top speed.",
   },
   {
     id: "bug-fixes",
     name: "Bug Fixes & Maintenance",
-    baseInr: 5000,
-    baseUsd: 80,
+    baseInr: 1500,
+    baseUsd: 25,
     timeline: "24 – 48 Hours",
     description: "Troubleshooting React/Next.js bugs, API issues, styling glitches or database optimization.",
   },
@@ -54,11 +54,11 @@ interface Addon {
 }
 
 const ADDONS: Addon[] = [
-  { id: "auth", label: "User Auth & Role Permissions", inr: 6000, usd: 80 },
-  { id: "database", label: "Custom Database (PostgreSQL/Supabase)", inr: 7000, usd: 90 },
-  { id: "payments", label: "Payment Gateway (Razorpay/Stripe)", inr: 5000, usd: 70 },
-  { id: "admin", label: "Admin Analytics & Management Panel", inr: 8000, usd: 110 },
-  { id: "rush", label: "Express Priority Rush Delivery", inr: 5000, usd: 70 },
+  { id: "auth", label: "User Auth & Role Permissions", inr: 1500, usd: 20 },
+  { id: "database", label: "Custom Database (PostgreSQL/Supabase)", inr: 2000, usd: 30 },
+  { id: "payments", label: "Payment Gateway (Razorpay/Stripe)", inr: 1500, usd: 25 },
+  { id: "admin", label: "Admin Analytics & Management Panel", inr: 2500, usd: 35 },
+  { id: "rush", label: "Express Priority Rush Delivery", inr: 1500, usd: 25 },
 ];
 
 export default function ProjectEstimator() {
@@ -113,22 +113,19 @@ export default function ProjectEstimator() {
           .map((id) => ADDONS.find((a) => a.id === id)?.label)
           .filter(Boolean)
           .join(", ");
-        messageArea.value = `Estimated Project: ${selectedType.name}\nRequired Features: ${addonsList || "Standard setup"}\nEstimated Budget: ${
-          currency === "INR"
+        messageArea.value = `Estimated Project: ${selectedType.name}\nRequired Features: ${addonsList || "Standard setup"}\nEstimated Budget: ${currency === "INR"
             ? `₹${totals.inr.toLocaleString()} - ₹${totals.inrMax.toLocaleString()}`
             : `$${totals.usd} - $${totals.usdMax}`
-        }\n\nProject details: `;
+          }\n\nProject details: `;
       }
     }
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hi Meet! I checked your portfolio estimator for "${selectedType.name}". Estimated scope: ${
-      selectedAddons.length > 0
-        ? selectedAddons.map((id) => ADDONS.find((a) => a.id === id)?.label).join(", ")
-        : "Standard"
-    }. Budget around ${
-      currency === "INR" ? `₹${totals.inr.toLocaleString()}` : `$${totals.usd}`
+    `Hi Meet! I checked your portfolio estimator for "${selectedType.name}". Estimated scope: ${selectedAddons.length > 0
+      ? selectedAddons.map((id) => ADDONS.find((a) => a.id === id)?.label).join(", ")
+      : "Standard"
+    }. Budget around ${currency === "INR" ? `₹${totals.inr.toLocaleString()}` : `$${totals.usd}`
     }. Let's discuss!`
   );
 
@@ -153,22 +150,20 @@ export default function ProjectEstimator() {
             <button
               type="button"
               onClick={() => setCurrency("INR")}
-              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
-                currency === "INR"
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${currency === "INR"
                   ? "bg-[#1D4ED8] text-white shadow-xs"
                   : "text-[#334155] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
-              }`}
+                }`}
             >
               ₹ INR
             </button>
             <button
               type="button"
               onClick={() => setCurrency("USD")}
-              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
-                currency === "USD"
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${currency === "USD"
                   ? "bg-[#1D4ED8] text-white shadow-xs"
                   : "text-[#334155] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
-              }`}
+                }`}
             >
               $ USD
             </button>
@@ -178,6 +173,14 @@ export default function ProjectEstimator() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Project Type & Addon Selection */}
           <div className="lg:col-span-7 space-y-6">
+            {/* Early Client Collaboration Note */}
+            <div className="p-3.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-xs sm:text-sm text-[#1E3A8A] dark:text-blue-300 font-medium flex items-center gap-2.5 shadow-xs">
+              <span className="text-base shrink-0">🏷️</span>
+              <span>
+                <strong>Early Collaboration Special:</strong> These friendly rates are active for my first 7 client partnerships.
+              </span>
+            </div>
+
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-3">
                 1. Select Project Type
@@ -190,11 +193,10 @@ export default function ProjectEstimator() {
                       key={pt.id}
                       type="button"
                       onClick={() => setSelectedType(pt)}
-                      className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
-                        isSelected
+                      className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${isSelected
                           ? "border-[#1D4ED8] dark:border-blue-500 bg-[#EFF6FF] dark:bg-blue-950/40 shadow-sm"
                           : "border-[#CBD5E1] dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-slate-400 dark:hover:border-slate-700"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <h4 className="text-sm font-bold text-[#0F172A] dark:text-white">
@@ -226,19 +228,17 @@ export default function ProjectEstimator() {
                       key={addon.id}
                       type="button"
                       onClick={() => toggleAddon(addon.id)}
-                      className={`w-full text-left px-3.5 py-3 rounded-lg border flex items-center justify-between transition-all cursor-pointer ${
-                        isChecked
+                      className={`w-full text-left px-3.5 py-3 rounded-lg border flex items-center justify-between transition-all cursor-pointer ${isChecked
                           ? "border-[#1D4ED8] dark:border-blue-500 bg-[#EFF6FF] dark:bg-blue-950/40 text-[#0F172A] dark:text-white"
                           : "border-[#CBD5E1] dark:border-slate-800 bg-white dark:bg-slate-900/60 text-[#334155] dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-700"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <span
-                          className={`w-4 h-4 rounded flex items-center justify-center border text-xs font-bold ${
-                            isChecked
+                          className={`w-4 h-4 rounded flex items-center justify-center border text-xs font-bold ${isChecked
                               ? "bg-[#1D4ED8] border-[#1D4ED8] text-white"
                               : "border-[#CBD5E1] dark:border-slate-600 bg-transparent"
-                          }`}
+                            }`}
                         >
                           {isChecked && "✓"}
                         </span>

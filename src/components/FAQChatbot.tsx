@@ -38,7 +38,7 @@ const FAQ_QUESTIONS: FAQItem[] = [
     id: "pricing-cost",
     category: "pricing",
     question: "What are your project costs & rates?",
-    answer: "I quote based on clear scope rather than vague hourly rates:\n\n• Business Websites: Fixed pricing from ₹12,000 / $180\n• Custom Web Apps / Dashboards: Milestone-based from ₹30,000 / $420\n• Bug Fixes & Small Tweaks: Flat fee from ₹5,000 / $80\n\nYou can also use the live 'Cost Estimator' section on this page for an instant custom estimate!",
+    answer: "I quote based on clear scope rather than vague hourly rates:\n\n• Business Websites: Starting from ₹5,000 / $75\n• Custom Web Apps / Dashboards: Starting from ₹14,000 / $190\n• Bug Fixes & Small Tweaks: Flat fee from ₹1,500 / $25\n\nYou can also use the live 'Cost Estimator' section on this page for an instant custom estimate!",
     keywords: ["price", "cost", "pricing", "rate", "rates", "budget", "fees", "how much", "charge", "quote", "expensive", "cheap", "inr", "usd", "dollar", "rupees"]
   },
   {

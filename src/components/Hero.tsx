@@ -16,10 +16,11 @@ export default function Hero() {
     <section className="py-10 sm:py-16 lg:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Column: Heading, Subtext & Action CTAs */}
-        <div className="lg:col-span-7 space-y-6 sm:space-y-7">
-          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border border-[#BFDBFE] dark:border-blue-800/80 max-w-full">
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+          {/* Top Eye-Catching Status Badge */}
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1D4ED8] dark:text-blue-300 border border-[#BFDBFE] dark:border-blue-800/80 max-w-full shadow-xs">
             <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] ring-2 ring-emerald-500/20 shrink-0 animate-pulse"></span>
-            <span className="truncate">Available for freelance projects &amp; contracts</span>
+            <span className="truncate">Open for 7 Client Projects • Special Introductory Rates</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.2] sm:leading-[1.15]">
@@ -30,8 +31,21 @@ export default function Hero() {
             Hi, I&apos;m Meet. I&apos;m a full-stack developer who builds clean business websites, internal dashboards, and custom software that solve daily operational bottlenecks.
           </p>
 
+          {/* High-Impact Value Box for First 5-7 Clients */}
+          <div className="p-3.5 sm:p-4 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 text-xs sm:text-sm text-[#1E3A8A] dark:text-blue-200 font-medium flex items-start gap-3 shadow-xs">
+            <span className="text-base sm:text-lg shrink-0">⚡</span>
+            <div className="leading-relaxed">
+              <strong className="font-bold text-[#0F172A] dark:text-white block sm:inline">
+                Introductory Client Collaboration:
+              </strong>{" "}
+              <span>
+                Onboarding my first 5–7 clients with 100% dedicated 1-on-1 development, fast turnaround, and zero agency markup.
+              </span>
+            </div>
+          </div>
+
           {/* Action Buttons */}
-          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link
               href="#work"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg shadow-md hover:shadow-lg transition-all text-center"
@@ -41,10 +55,10 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="#contact"
+              href="#estimator"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#0F172A] dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-[#F8FAFC] dark:hover:bg-slate-700/80 border-2 border-[#CBD5E1] dark:border-slate-700 rounded-lg transition-all text-center shadow-xs"
             >
-              <span>Start a Project</span>
+              <span>Estimate Project Scope</span>
               <span aria-hidden="true">→</span>
             </Link>
 
@@ -62,7 +76,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="pt-5 border-t border-[#CBD5E1] dark:border-slate-800 flex flex-wrap gap-y-2.5 gap-x-6 text-xs sm:text-sm font-semibold text-[#334155] dark:text-slate-400">
+          <div className="pt-4 border-t border-[#CBD5E1] dark:border-slate-800 flex flex-wrap gap-y-2.5 gap-x-6 text-xs sm:text-sm font-semibold text-[#334155] dark:text-slate-400">
             <span>📍 Based in India</span>
             <span>🎓 B.Voc. Software Dev</span>
             <span>⚡ Next.js / TypeScript / Node.js</span>
@@ -82,7 +96,7 @@ export default function Hero() {
               </div>
               <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-full flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                ready to build
+                slots 5-7 open
               </span>
             </div>
 
@@ -101,8 +115,12 @@ export default function Hero() {
                 <span className="text-emerald-300">&quot;Full-Stack Web Dev&quot;</span>,
               </div>
               <div className="pl-4">
-                <span className="text-slate-400">education:</span>{" "}
-                <span className="text-emerald-300">&quot;B.Voc Software Dev (Sem 5)&quot;</span>,
+                <span className="text-slate-400">status:</span>{" "}
+                <span className="text-cyan-300 font-semibold">&quot;Onboarding first 5–7 clients&quot;</span>,
+              </div>
+              <div className="pl-4">
+                <span className="text-slate-400">introductoryRate:</span>{" "}
+                <span className="text-emerald-400 font-bold">true</span>,
               </div>
               <div className="pl-4">
                 <span className="text-slate-400">stack:</span> [

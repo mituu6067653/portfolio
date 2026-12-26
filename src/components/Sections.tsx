@@ -127,10 +127,10 @@ export function AboutAndTech() {
           </div>
           
           <p className="text-sm sm:text-lg text-[#334155] dark:text-slate-300 leading-relaxed font-normal">
-            I&apos;m a full-stack developer based in India, currently in my 5th semester of B.Voc. in Software Development. I love turning manual, messy business tasks into snappy, reliable web applications.
+            I&apos;m a full-stack developer based in Bardoli, Gujarat, India, currently in my final year (6th semester) of B.Voc. in Software Development at R. N. G. Patel Institute of Technology (RNGPIT), Bardoli (Expected Graduation: 2027). I enjoy turning manual business workflows into clean, reliable web applications.
           </p>
           <p className="text-sm sm:text-lg text-[#334155] dark:text-slate-300 leading-relaxed font-normal">
-            Over the past couple of years, I&apos;ve built field job dispatchers, real estate CRMs, and manufacturing tracking systems. My focus is always on writing clean code and building user interfaces that team members can pick up on day one without needing a manual.
+            Through my coursework and personal projects, I&apos;ve built ServiceFlow (a service business job management platform), PropertyFlow CRM, and a Manufacturing Business System. My focus is always on writing clean code and building responsive user interfaces that are easy to use.
           </p>
           
           {/* Aligned Callout Box */}
@@ -153,10 +153,10 @@ export function AboutAndTech() {
             </span>
           </div>
           
-          <div className="space-y-5 sm:space-y-6 text-sm">
+          <div className="space-y-4 sm:space-y-5 text-sm">
             <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2.5">
-                Frontend Development
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Frontend
               </h4>
               <div className="flex flex-wrap items-center gap-2">
                 {TECH_STACK.frontend.map((t) => (
@@ -168,8 +168,8 @@ export function AboutAndTech() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2.5">
-                Backend &amp; API Layer
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Backend
               </h4>
               <div className="flex flex-wrap items-center gap-2">
                 {TECH_STACK.backend.map((t) => (
@@ -181,8 +181,21 @@ export function AboutAndTech() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2.5">
-                Database Architecture
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Mobile
+              </h4>
+              <div className="flex flex-wrap items-center gap-2">
+                {TECH_STACK.mobile.map((t) => (
+                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Database
               </h4>
               <div className="flex flex-wrap items-center gap-2">
                 {TECH_STACK.database.map((t) => (
@@ -194,11 +207,24 @@ export function AboutAndTech() {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2.5">
-                Workflow &amp; Deployment
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Tools
               </h4>
               <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.workflow.map((t) => (
+                {TECH_STACK.tools.map((t) => (
+                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                Others
+              </h4>
+              <div className="flex flex-wrap items-center gap-2">
+                {TECH_STACK.others.map((t) => (
                   <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
                     {t}
                   </span>

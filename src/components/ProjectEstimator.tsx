@@ -43,7 +43,7 @@ const PROJECT_TYPES: OptionItem[] = [
     baseInr: 1500,
     baseUsd: 25,
     timeline: "24 – 48 Hours",
-    description: "Troubleshooting React/Next.js bugs, API issues, styling glitches or database optimization.",
+    description: "Troubleshooting React.js/Next.js bugs, API issues, styling glitches or database optimization.",
   },
 ];
 
@@ -56,7 +56,7 @@ interface Addon {
 
 const ADDONS: Addon[] = [
   { id: "auth", label: "User Auth & Role Permissions", inr: 1500, usd: 20 },
-  { id: "database", label: "Custom Database (PostgreSQL/Supabase)", inr: 2000, usd: 30 },
+  { id: "database", label: "Custom Database (MySQL / PostgreSQL)", inr: 2000, usd: 30 },
   { id: "payments", label: "Payment Gateway (Razorpay/Stripe)", inr: 1500, usd: 25 },
   { id: "admin", label: "Admin Analytics & Management Panel", inr: 2500, usd: 35 },
   { id: "rush", label: "Express Priority Rush Delivery", inr: 1500, usd: 25 },

@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
       "Automated Client SMS & Email Updates",
       "One-Click Digital Invoicing & Payment Links"
     ],
-    technologies: ["React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    technologies: ["React.js", "Next.js", "Node.js", "PostgreSQL"],
     liveUrl: "https://service-job-managemnet.vercel.app/login",
     image: "/images/projects/serviceflow.png",
     featured: true
@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
       "Role-Based Access for Agents & Admins",
       "Client Call Logs & Follow-up Reminders"
     ],
-    technologies: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Prisma"],
+    technologies: ["React.js", "Next.js", "JavaScript"],
     liveUrl: "https://land-crm-snowy.vercel.app/dashboard",
     image: "/images/projects/propertyflow.png",
     featured: true
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
       "Stage-by-Stage Quality Inspection Checklists",
       "Dispatch Packing Slips & Commercial Invoice Views"
     ],
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    technologies: ["Next.js", "JavaScript", "PostgreSQL"],
     liveUrl: "https://manufacturing-system-three.vercel.app/",
     image: "/images/projects/manufacturing.png",
     featured: true
@@ -153,14 +153,18 @@ export const PROCESS_STEPS = [
 ];
 
 export const TECH_STACK = {
-  frontend: ["HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js", "Tailwind CSS"],
-  backend: ["Node.js", "Express", "Next.js API Routes", "REST APIs"],
-  database: ["PostgreSQL", "Prisma ORM"],
-  workflow: ["Git", "GitHub", "Vercel", "ESLint", "npm"]
+  frontend: ["HTML", "CSS", "JavaScript", "React.js", "Next.js"],
+  backend: ["Node.js", "Express.js", "NestJS", "Laravel"],
+  mobile: ["Flutter", "Dart"],
+  database: ["MySQL", "PostgreSQL", "Firebase", "SQLite"],
+  tools: ["Git", "GitHub", "Postman", "Figma", "Vercel"],
+  others: ["API Integration", "UI/UX", "App Deployment"]
 };
 
 export const CONTACT_INFO = {
-  email: "meetbhandaridev@gmail.com",
-  phone: "+919265729722", // Replace with Meet's real number
-  whatsappNumber: "919265729722", // Replace with Meet's real WhatsApp number (with country code, no + or spaces)
+  email: "meetbhandari1810@gmail.com",
+  phone: "+919265729722",
+  whatsappNumber: "919265729722",
+  githubUrl: "https://github.com/mituu6067653",
+  location: "Bardoli, Gujarat, India",
 };

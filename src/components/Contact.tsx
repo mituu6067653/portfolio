@@ -16,7 +16,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("meetbhandaridev@gmail.com");
+    navigator.clipboard.writeText(CONTACT_INFO.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -32,7 +32,7 @@ export default function Contact() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/meetbhandaridev@gmail.com", {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,7 +60,7 @@ export default function Contact() {
     } catch (err: unknown) {
       console.error("Form submission error:", err);
       setStatus("error");
-      setErrorMessage("Could not send message automatically. Please try again or email directly to meetbhandaridev@gmail.com");
+      setErrorMessage(`Could not send message automatically. Please try again or email directly to ${CONTACT_INFO.email}`);
     }
   };
 
@@ -217,10 +217,10 @@ export default function Contact() {
                 </span>
                 <div className="inline-flex items-center gap-2">
                   <a
-                    href="mailto:meetbhandaridev@gmail.com"
+                    href={`mailto:${CONTACT_INFO.email}`}
                     className="text-[#1D4ED8] dark:text-blue-400 font-bold hover:underline break-all text-xs sm:text-sm"
                   >
-                    meetbhandaridev@gmail.com
+                    {CONTACT_INFO.email}
                   </a>
                   <button
                     type="button"

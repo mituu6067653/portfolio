@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CONTACT_INFO } from "@/data/portfolio";
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("meetbhandaridev@gmail.com");
+    navigator.clipboard.writeText(CONTACT_INFO.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -63,23 +64,22 @@ export default function Hero() {
             </Link>
 
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/Meet-Bhandari-Resume.pdf"
+              download="Meet-Bhandari-Resume.pdf"
               className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#334155] dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-blue-400 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-lg border border-[#CBD5E1] dark:border-slate-700/80 transition-all text-center"
-              title="Download Meet's Resume / CV"
+              title="Download Meet Bhandari's Resume (PDF)"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span>Resume PDF</span>
+              <span>Download Resume</span>
             </a>
           </div>
 
           <div className="pt-4 border-t border-[#CBD5E1] dark:border-slate-800 flex flex-wrap gap-y-2.5 gap-x-6 text-xs sm:text-sm font-semibold text-[#334155] dark:text-slate-400">
-            <span>📍 Based in India</span>
-            <span>🎓 B.Voc. Software Dev</span>
-            <span>⚡ Next.js / TypeScript / Node.js</span>
+            <span>📍 {CONTACT_INFO.location}</span>
+            <span>🎓 B.Voc. Software Dev (Final Year)</span>
+            <span>⚡ Next.js / React.js / Node.js</span>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export default function Hero() {
               </div>
               <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-full flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                slots 5-7 open
+                7 slots open
               </span>
             </div>
 
@@ -125,8 +125,8 @@ export default function Hero() {
               <div className="pl-4">
                 <span className="text-slate-400">stack:</span> [
                 <span className="text-amber-300">&quot;Next.js&quot;</span>,{" "}
-                <span className="text-amber-300">&quot;React&quot;</span>,{" "}
-                <span className="text-amber-300">&quot;Node&quot;</span>,{" "}
+                <span className="text-amber-300">&quot;React.js&quot;</span>,{" "}
+                <span className="text-amber-300">&quot;Node.js&quot;</span>,{" "}
                 <span className="text-amber-300">&quot;PostgreSQL&quot;</span>],
               </div>
               <div className="pl-4">
@@ -149,7 +149,7 @@ export default function Hero() {
               <div className="pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
                 <span className="text-slate-500">// direct contact:</span>
                 <div className="flex items-center justify-between mt-1.5 pt-1">
-                  <span className="text-blue-400 font-semibold truncate">meetbhandaridev@gmail.com</span>
+                  <span className="text-blue-400 font-semibold truncate">{CONTACT_INFO.email}</span>
                   <button
                     onClick={handleCopyEmail}
                     className="ml-2 px-2.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors flex items-center gap-1 shrink-0 cursor-pointer"

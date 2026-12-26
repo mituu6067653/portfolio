@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_INFO } from "@/data/portfolio";
 
 export default function Footer() {
   return (
@@ -7,13 +8,13 @@ export default function Footer() {
         <div>
           <p className="font-bold text-[#0F172A] dark:text-white text-lg">Meet Bhandari</p>
           <p className="text-sm text-[#475569] dark:text-slate-400 mt-0.5">
-            Full-Stack Web Developer • Based in India
+            Full-Stack Developer • {CONTACT_INFO.location}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-[#475569] dark:text-slate-400">
           <a
-            href="https://github.com"
+            href={CONTACT_INFO.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#0F172A] dark:hover:text-white transition-colors"
@@ -21,18 +22,10 @@ export default function Footer() {
             GitHub
           </a>
           <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#0F172A] dark:hover:text-white transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="mailto:meetbhandaridev@gmail.com"
+            href={`mailto:${CONTACT_INFO.email}`}
             className="hover:text-[#1D4ED8] dark:hover:text-blue-400 transition-colors font-semibold text-[#0F172A] dark:text-slate-200 break-all"
           >
-            meetbhandaridev@gmail.com
+            {CONTACT_INFO.email}
           </a>
           <Link href="#contact" className="hover:text-[#0F172A] dark:hover:text-white transition-colors">
             Contact

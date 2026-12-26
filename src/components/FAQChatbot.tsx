@@ -25,14 +25,14 @@ const FAQ_QUESTIONS: FAQItem[] = [
     id: "services-list",
     category: "services",
     question: "What services do you provide?",
-    answer: "I specialize in three key areas:\n\n1. Custom web applications & internal tools (CRMs, job dispatchers, shop-floor management).\n2. Fast, responsive business websites built for maximum conversion.\n3. Frontend/Backend bug fixes, performance tuning & redesigns for React/Next.js apps.",
+    answer: "I specialize in three key areas:\n\n1. Custom web applications & internal tools (CRMs, job dispatchers, shop-floor management).\n2. Fast, responsive business websites built for maximum conversion.\n3. Frontend/Backend bug fixes, performance tuning & redesigns for React.js/Next.js apps.",
     keywords: ["service", "services", "offer", "build", "what do you do", "work", "capability", "capabilities"]
   },
   {
     id: "services-redesign",
     category: "services",
     question: "Can you redesign or upgrade my existing site?",
-    answer: "Yes! If your current site is sluggish, hard to read on mobile, or looks outdated, I can rebuild it with clean Next.js and Tailwind CSS while keeping all your existing branding and data intact.",
+    answer: "Yes! If your current site is sluggish, hard to read on mobile, or looks outdated, I can rebuild it with clean React.js and Next.js while keeping your existing branding and content intact.",
     keywords: ["redesign", "upgrade", "revamp", "modernize", "old site", "slow website", "update site"]
   },
   {
@@ -53,7 +53,7 @@ const FAQ_QUESTIONS: FAQItem[] = [
     id: "timeline-duration",
     category: "timeline",
     question: "How long does a project take?",
-    answer: "Typical delivery timelines:\n\n• Standard Business Website: 1 to 2 weeks.\n• Custom Web App / CRM / Dashboard: 3 to 5 weeks.\n• Urgent Bug Fixes & Quick Tweaks: 24 to 48 hours.",
+    answer: "Typical delivery timelines:\n\n• Standard Business Website: 5 to 10 days.\n• Website Redesign & Speed: 5 to 7 days.\n• Custom Web App / CRM / Dashboard: 2 to 4 weeks.\n• Urgent Bug Fixes & Quick Tweaks: 24 to 48 hours.",
     keywords: ["time", "timeline", "duration", "how long", "weeks", "days", "when", "turnaround", "delivery"]
   },
   {
@@ -67,8 +67,8 @@ const FAQ_QUESTIONS: FAQItem[] = [
     id: "tech-frameworks",
     category: "tech",
     question: "What tech stack do you build with?",
-    answer: "My battle-tested production stack:\n\n• Frontend: Next.js (App Router), React, TypeScript, Tailwind CSS\n• Backend: Node.js, Next API Routes, Server Actions\n• Database: PostgreSQL, Prisma ORM, Supabase\n• Deployment: Vercel, Git CI/CD",
-    keywords: ["tech", "stack", "react", "nextjs", "next.js", "node", "typescript", "javascript", "tailwind", "postgres", "postgresql", "prisma", "database", "backend", "frontend", "tools"]
+    answer: "My technical stack:\n\n• Frontend: HTML, CSS, JavaScript, React.js, Next.js\n• Backend: Node.js, Express.js, NestJS, Laravel\n• Mobile: Flutter, Dart\n• Database: MySQL, PostgreSQL, Firebase, SQLite\n• Tools: Git, GitHub, Postman, Figma, Vercel\n• Others: API Integration, UI/UX, App Deployment",
+    keywords: ["tech", "stack", "react", "nextjs", "next.js", "node", "express", "nestjs", "laravel", "flutter", "dart", "javascript", "html", "css", "mysql", "postgres", "postgresql", "firebase", "sqlite", "postman", "figma", "database", "backend", "frontend", "mobile", "tools"]
   },
   {
     id: "hiring-available",
@@ -81,8 +81,8 @@ const FAQ_QUESTIONS: FAQItem[] = [
     id: "hiring-contact",
     category: "hiring",
     question: "How can I contact Meet directly?",
-    answer: "You can reach me directly via:\n\n• Email: meetbhandaridev@gmail.com\n• WhatsApp: Quick chat link below\n• 15-Min Intro Call: Calendly booking in the Contact section\n• Contact Form on this page.",
-    keywords: ["contact", "email", "whatsapp", "phone", "call", "reach", "talk", "message", "meeting", "calendly"]
+    answer: `You can reach me directly via:\n\n• Email: ${CONTACT_INFO.email}\n• WhatsApp: Quick chat link in the Contact section\n• Contact Form on this page.`,
+    keywords: ["contact", "email", "whatsapp", "phone", "call", "reach", "talk", "message"]
   }
 ];
 

@@ -1,15 +1,16 @@
 export default function TechMarquee() {
   const marqueeItems = [
-    { label: "Next.js (App Router)", icon: "⚡" },
-    { label: "React & TypeScript", icon: "⚛️" },
-    { label: "PostgreSQL & Supabase", icon: "🐘" },
-    { label: "Node.js & REST APIs", icon: "🟢" },
-    { label: "Tailwind CSS", icon: "🎨" },
-    { label: "Prisma ORM", icon: "📦" },
-    { label: "Custom Business Dashboards", icon: "💼" },
-    { label: "Vercel & Git CI/CD", icon: "☁️" },
-    { label: "Authentication & Role Security", icon: "🛡️" },
-    { label: "Internal Operations Tools", icon: "📊" }
+    { label: "Next.js & React.js", icon: "⚡" },
+    { label: "HTML, CSS & JavaScript", icon: "🌐" },
+    { label: "Node.js & Express.js", icon: "🟢" },
+    { label: "NestJS & Laravel", icon: "🧱" },
+    { label: "Flutter & Dart", icon: "📱" },
+    { label: "MySQL & PostgreSQL", icon: "🐘" },
+    { label: "Firebase & SQLite", icon: "🔥" },
+    { label: "API Integration", icon: "🔗" },
+    { label: "Figma & UI/UX", icon: "🎨" },
+    { label: "Git, GitHub & Postman", icon: "🛠️" },
+    { label: "Vercel & App Deployment", icon: "☁️" }
   ];
 
   // Duplicate items for continuous seamless loop

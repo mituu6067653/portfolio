@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CONTACT_INFO } from "@/data/portfolio";
+import { GraduationCapIcon, MapPinIcon, TechIcon, ZapIcon } from "@/components/BrandIcons";
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
@@ -34,7 +35,7 @@ export default function Hero() {
 
           {/* High-Impact Value Box for First 5-7 Clients */}
           <div className="p-3.5 sm:p-4 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 text-xs sm:text-sm text-[#1E3A8A] dark:text-blue-200 font-medium flex items-start gap-3 shadow-xs">
-            <span className="text-base sm:text-lg shrink-0">⚡</span>
+            <ZapIcon className="w-5 h-5 text-[#1D4ED8] dark:text-blue-400 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               <strong className="font-bold text-[#0F172A] dark:text-white block sm:inline">
                 Introductory Client Collaboration:
@@ -46,40 +47,49 @@ export default function Hero() {
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <Link
               href="#work"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg shadow-md hover:shadow-lg transition-all text-center"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500 border border-transparent rounded-lg shadow-sm hover:shadow-md transition-all whitespace-nowrap leading-none"
             >
-              <span>View Selected Work</span>
-              <span aria-hidden="true">↓</span>
+              <span>View Work</span>
+              <span aria-hidden="true" className="shrink-0">↓</span>
             </Link>
 
             <Link
               href="#estimator"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#0F172A] dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-[#F8FAFC] dark:hover:bg-slate-700/80 border-2 border-[#CBD5E1] dark:border-slate-700 rounded-lg transition-all text-center shadow-xs"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-semibold text-[#0F172A] dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-[#F8FAFC] dark:hover:bg-slate-700/80 border border-[#CBD5E1] dark:border-slate-700 rounded-lg shadow-xs transition-all whitespace-nowrap leading-none"
             >
-              <span>Estimate Project Scope</span>
-              <span aria-hidden="true">→</span>
+              <span>Estimate Scope</span>
+              <span aria-hidden="true" className="shrink-0">→</span>
             </Link>
 
             <a
               href="/Meet-Bhandari-Resume.pdf"
               download="Meet-Bhandari-Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#334155] dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-blue-400 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-lg border border-[#CBD5E1] dark:border-slate-700/80 transition-all text-center"
-              title="Download Meet Bhandari's Resume (PDF)"
+              aria-label="Download Meet Bhandari Resume PDF"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-semibold text-[#334155] dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-blue-400 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-[#CBD5E1] dark:border-slate-700 rounded-lg transition-all whitespace-nowrap leading-none"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span>Download Resume</span>
+              <span>Resume</span>
             </a>
           </div>
 
           <div className="pt-4 border-t border-[#CBD5E1] dark:border-slate-800 flex flex-wrap gap-y-2.5 gap-x-6 text-xs sm:text-sm font-semibold text-[#334155] dark:text-slate-400">
-            <span>📍 {CONTACT_INFO.location}</span>
-            <span>🎓 B.Voc. Software Dev (Final Year)</span>
-            <span>⚡ Next.js / React.js / Node.js</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPinIcon className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400 shrink-0" />
+              <span>{CONTACT_INFO.location}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <GraduationCapIcon className="w-4 h-4 text-[#1D4ED8] dark:text-blue-400 shrink-0" />
+              <span>B.Voc. Software Dev (Final Year)</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <TechIcon name="Next.js" className="w-3.5 h-3.5 shrink-0" />
+              <span>Next.js / React.js / Node.js</span>
+            </span>
           </div>
         </div>
 

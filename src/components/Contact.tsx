@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CONTACT_INFO } from "@/data/portfolio";
+import { AlertTriangleIcon, GmailIcon, WhatsAppIcon } from "@/components/BrandIcons";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -14,6 +15,24 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [prefilledNotice, setPrefilledNotice] = useState(false);
+
+  useEffect(() => {
+    const handleApplyEstimate = (event: Event) => {
+      const customEvent = event as CustomEvent<{ projectType: string; message: string }>;
+      if (!customEvent.detail) return;
+      setStatus("idle");
+      setFormData((prev) => ({
+        ...prev,
+        projectType: customEvent.detail.projectType,
+        message: customEvent.detail.message,
+      }));
+      setPrefilledNotice(true);
+    };
+
+    window.addEventListener("applyProjectEstimate", handleApplyEstimate);
+    return () => window.removeEventListener("applyProjectEstimate", handleApplyEstimate);
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(CONTACT_INFO.email);
@@ -53,6 +72,7 @@ export default function Contact() {
 
       if (response.ok || result.success === "true" || result.success === true) {
         setStatus("success");
+        setPrefilledNotice(false);
         setFormData({ name: "", email: "", projectType: "Business Website", message: "" });
       } else {
         throw new Error(result.message || "Something went wrong while sending the message.");
@@ -88,8 +108,8 @@ export default function Contact() {
             className="p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/30 hover:bg-emerald-100/90 dark:hover:bg-emerald-900/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group shadow-xs hover:shadow-md cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-sm">
-                💬
+              <div className="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <WhatsAppIcon className="w-7 h-7" />
               </div>
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
@@ -132,6 +152,19 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+              {prefilledNotice && (
+                <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 font-medium flex items-center justify-between gap-2">
+                  <span>Scope applied from Cost Estimator — add your name &amp; email to send.</span>
+                  <button
+                    type="button"
+                    onClick={() => setPrefilledNotice(false)}
+                    aria-label="Dismiss notice"
+                    className="text-emerald-700 dark:text-emerald-400 hover:underline text-xs font-semibold shrink-0 cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
                   <label htmlFor="name" className="block text-xs font-bold text-[#0F172A] dark:text-slate-200 mb-1.5 sm:mb-2">
@@ -198,7 +231,10 @@ export default function Contact() {
 
               {status === "error" && (
                 <div className="p-3 sm:p-4 bg-red-50 dark:bg-red-950/40 border-2 border-red-200 dark:border-red-900 rounded-lg text-xs sm:text-sm text-red-700 dark:text-red-300">
-                  <p className="font-bold">⚠️ Submission failed</p>
+                  <p className="font-bold flex items-center gap-1.5">
+                    <AlertTriangleIcon className="w-4 h-4 shrink-0" />
+                    <span>Submission failed</span>
+                  </p>
                   <p className="mt-1">{errorMessage}</p>
                 </div>
               )}
@@ -218,9 +254,10 @@ export default function Contact() {
                 <div className="inline-flex items-center gap-2">
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
-                    className="text-[#1D4ED8] dark:text-blue-400 font-bold hover:underline break-all text-xs sm:text-sm"
+                    className="inline-flex items-center gap-1.5 text-[#1D4ED8] dark:text-blue-400 font-bold hover:underline break-all text-xs sm:text-sm"
                   >
-                    {CONTACT_INFO.email}
+                    <GmailIcon className="w-4 h-4 shrink-0" />
+                    <span>{CONTACT_INFO.email}</span>
                   </a>
                   <button
                     type="button"

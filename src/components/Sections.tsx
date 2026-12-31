@@ -1,4 +1,5 @@
 import { SERVICES, PROCESS_STEPS, TECH_STACK } from "@/data/portfolio";
+import { TechIcon, ZapIcon } from "@/components/BrandIcons";
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
   "business-websites": (
@@ -48,7 +49,7 @@ export function Services() {
             <div className="flex-grow flex flex-col">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/50 border border-[#BFDBFE] dark:border-blue-800/60 flex items-center justify-center mb-4 sm:mb-6 shrink-0">
                 {SERVICE_ICONS[service.id] || (
-                  <span className="text-[#1D4ED8] dark:text-blue-400 font-bold text-lg">⚡</span>
+                  <ZapIcon className="w-5 h-5 text-[#1D4ED8] dark:text-blue-400" />
                 )}
               </div>
               <div className="min-h-[6.5rem] sm:min-h-[8.5rem] flex flex-col justify-start">
@@ -154,83 +155,31 @@ export function AboutAndTech() {
           </div>
           
           <div className="space-y-4 sm:space-y-5 text-sm">
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Frontend
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.frontend.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
+            {[
+              { title: "Frontend", items: TECH_STACK.frontend },
+              { title: "Backend", items: TECH_STACK.backend },
+              { title: "Mobile", items: TECH_STACK.mobile },
+              { title: "Database", items: TECH_STACK.database },
+              { title: "Tools", items: TECH_STACK.tools },
+              { title: "Others", items: TECH_STACK.others },
+            ].map((group) => (
+              <div key={group.title}>
+                <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
+                  {group.title}
+                </h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  {group.items.map((t) => (
+                    <span
+                      key={t}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors"
+                    >
+                      <TechIcon name={t} className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Backend
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.backend.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Mobile
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.mobile.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Database
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.database.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Tools
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.tools.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold text-[#64748B] dark:text-slate-400 mb-2">
-                Others
-              </h4>
-              <div className="flex flex-wrap items-center gap-2">
-                {TECH_STACK.others.map((t) => (
-                  <span key={t} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 bg-[#F1F5F9] dark:bg-slate-800 hover:bg-[#E2E8F0] dark:hover:bg-slate-700 border border-[#CBD5E1] dark:border-slate-700 rounded-md text-xs font-semibold text-[#0F172A] dark:text-slate-200 transition-colors">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

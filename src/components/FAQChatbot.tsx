@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { CONTACT_INFO } from "@/data/portfolio";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 interface FAQItem {
   id: string;
@@ -292,7 +293,8 @@ export default function FAQChatbot() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-colors"
                       >
-                        <span>WhatsApp Chat 💬</span>
+                        <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>WhatsApp Chat</span>
                       </a>
                     </div>
                   )}

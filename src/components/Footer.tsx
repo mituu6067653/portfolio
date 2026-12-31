@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT_INFO } from "@/data/portfolio";
+import { GitHubIcon, GmailIcon } from "@/components/BrandIcons";
 
 export default function Footer() {
   return (
@@ -17,15 +18,17 @@ export default function Footer() {
             href={CONTACT_INFO.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#0F172A] dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#0F172A] dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-blue-400 font-semibold transition-colors"
           >
-            GitHub
+            <GitHubIcon className="w-4 h-4 shrink-0" />
+            <span>GitHub</span>
           </a>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
-            className="hover:text-[#1D4ED8] dark:hover:text-blue-400 transition-colors font-semibold text-[#0F172A] dark:text-slate-200 break-all"
+            className="inline-flex items-center gap-1.5 hover:text-[#1D4ED8] dark:hover:text-blue-400 transition-colors font-semibold text-[#0F172A] dark:text-slate-200 break-all"
           >
-            {CONTACT_INFO.email}
+            <GmailIcon className="w-4 h-4 shrink-0" />
+            <span>{CONTACT_INFO.email}</span>
           </a>
           <Link href="#contact" className="hover:text-[#0F172A] dark:hover:text-white transition-colors">
             Contact
